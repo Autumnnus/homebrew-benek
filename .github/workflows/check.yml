@@ -1,0 +1,30 @@
+name: Check cask
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Link the tap
+        run: |
+          TAPS="$(brew --repository)/Library/Taps/autumnnus"
+          mkdir -p "$TAPS"
+          ln -s "$GITHUB_WORKSPACE" "$TAPS/homebrew-benek"
+          brew trust autumnnus/benek
+
+      - name: Style
+        run: brew style autumnnus/benek
+
+      - name: Audit
+        run: brew audit --cask --strict autumnnus/benek/benek
+
+      # Checks the download link and the GitHub release, which only resolve once the app repository is public.
+      - name: Audit download
+        if: ${{ !github.event.repository.private }}
+        run: brew audit --cask --strict --online autumnnus/benek/benek
