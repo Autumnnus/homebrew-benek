@@ -9,6 +9,9 @@ on:
 jobs:
   check:
     runs-on: macos-latest
+    # The online audit calls the GitHub API; without a token it shares the runner's 60-requests-an-hour limit and can fail.
+    env:
+      HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
