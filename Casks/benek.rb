@@ -1,6 +1,6 @@
 cask "benek" do
-  version "1.0.2"
-  sha256 "369da8abeaf39cdff56bab993967e1a322c3c720c7d48db37f3d6794e301ac2c"
+  version "1.0.3"
+  sha256 "56cbb3080bd0cf298abf01c1f740eb5b88641631b2487860c08ae76c411d7591"
 
   url "https://github.com/Autumnnus/benek/releases/download/v#{version}/Benek-#{version}.dmg"
   name "Benek"
