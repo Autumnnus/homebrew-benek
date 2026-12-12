@@ -1,6 +1,6 @@
 cask "benek" do
-  version "1.0.1"
-  sha256 "a651e7f7a45172b99db4684cb6fc07887765c805cd820b86c3fbcd9fdcd05bc7"
+  version "1.0.2"
+  sha256 "369da8abeaf39cdff56bab993967e1a322c3c720c7d48db37f3d6794e301ac2c"
 
   url "https://github.com/Autumnnus/benek/releases/download/v#{version}/Benek-#{version}.dmg"
   name "Benek"
@@ -12,6 +12,8 @@ cask "benek" do
     strategy :github_latest
   end
 
+  # Benek updates itself (Sparkle); brew upgrade leaves it alone unless --greedy is given.
+  auto_updates true
   depends_on macos: :sequoia
 
   app "Benek.app"
